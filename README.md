@@ -50,7 +50,8 @@ hardware module into your own flake and build your own system:
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     orangepi-zero3 = {
-      url = "github:olive007/nixos-orangepi-zero3";
+      # A commit or tag archive, so the pin never moves on its own.
+      url = "https://github.com/olive007/nixos-orangepi-zero3/archive/<commit-or-tag>.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -66,6 +67,12 @@ hardware module into your own flake and build your own system:
   };
 }
 ```
+
+This repository uses Git's SHA-256 object format, which Nix cannot clone yet,
+so `github:olive007/nixos-orangepi-zero3` and `git+https://` references fail.
+Archive URLs like the one above work. Use a full commit hash or a tag rather
+than `refs/heads/main`: a branch archive changes with every push and then no
+longer matches your lock file.
 
 On the board, switch to it with
 `sudo nixos-rebuild switch --flake .#my-pi`. To flash a card with your own
