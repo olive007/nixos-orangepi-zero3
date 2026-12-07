@@ -13,11 +13,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
       - name: Build the SD image
         run: |
-          nix build .#sd-image
+          # path: skips Git, because Nix cannot open SHA-256 repositories.
+          nix build path:.#sd-image
           zstd -T0 -19 -o nixos-orangepi-zero3.img.zst result/sd-image/*.img
           sha256sum nixos-orangepi-zero3.img.zst > nixos-orangepi-zero3.img.zst.sha256
           ls -lh nixos-orangepi-zero3.img.zst
